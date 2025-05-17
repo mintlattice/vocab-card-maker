@@ -8,9 +8,14 @@ def load_words(path: Path):
     return data
 
 def render_card(word: str, meaning: str) -> str:
-    top = f"+{'-'*30}+\n"
-    mid = f"| {word:<28}|\n| {'-'*28}|\n| {meaning:<28}|\n"
-    return top + mid + top
+    width = 30
+    top = f"+{'-'*width}+\n"
+    body = [
+        f"| {word:<{width-2}}|",
+        f"| {'-'*(width-2)}|",
+        f"| {meaning:<{width-2}}|",
+    ]
+    return top + "\n".join(body) + "\n" + top
 
 def main():
     p = argparse.ArgumentParser(description='Generate simple vocab cards to stdout')
