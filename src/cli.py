@@ -8,7 +8,7 @@ def load_words(path: Path):
     return data
 
 def render_card(word: str, meaning: str) -> str:
-    width = 30
+    width = 30  # could be made configurable later
     top = f"+{'-'*width}+\n"
     body = [
         f"| {word:<{width-2}}|",
